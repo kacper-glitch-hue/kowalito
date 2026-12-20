@@ -1,0 +1,124 @@
+# ============================================================
+#  MolwKowal - config
+#  Kolory: &a &c &l ... oraz hex: &#ff8800
+#  Placeholdery w opisach: %chance% %repair_cost% %swap_cost_up% %swap_cost_down%
+#  Material moze byc zwykly (ANVIL) albo z ItemsAdder: "itemsadder:namespace:id"
+# ============================================================
+
+gui:
+  # Tytul okna. Jesli masz tlo z ItemsAdder (font image) wklej tutaj jego znak/placeholder,
+  # np. "%img_kowal_gui%" (dziala gdy jest PlaceholderAPI) albo znak unicode.
+  title: "&8Kowal"
+  rows: 5            # 1-6 (5 = 45 slotow)
+
+# Dekoracje (puste ozdoby jak na screenie). Mozesz dodawac wlasne sekcje.
+decorations:
+  paper-corners:
+    slots: [0, 8, 36, 44]
+    material: PAPER
+    name: " "
+  bars:
+    slots: [3, 5, 39, 41]
+    material: IRON_BARS
+    name: " "
+  candle:
+    slots: [4]
+    material: WHITE_CANDLE
+    name: " "
+
+# Przyciski. slot = numer miejsca w GUI (0 = lewy gorny rog, 8 = prawy gorny, 9 = drugi rzad itd.)
+# enabled: false -> wylacza przycisk
+buttons:
+  repair:
+    enabled: true
+    slot: 20
+    material: ANVIL
+    name: "&a&lNAPRAWA PRZEDMIOTU"
+    lore:
+      - ""
+      - "&7≈ Chcesz naprawic swoj &fprzedmiot&7?"
+      - "&7≈ Trzymaj w rece przedmiot ktory chcesz naprawic"
+      - "&7≈ Koszt: &e%repair_cost% &7leveli"
+      - ""
+      - "&a» Kliknij, aby naprawic!"
+  anvil:
+    enabled: true
+    slot: 22
+    material: SMITHING_TABLE
+    name: "&f&lKOWADLO"
+    lore:
+      - ""
+      - "&7≈ Chcesz skorzystac z zwyklego &fkowadla&7?"
+      - "&7≈ Nasze kowadlo ci pomoze!"
+      - ""
+      - "&a» Kliknij, aby otworzyc!"
+  swap:
+    enabled: true
+    slot: 24
+    material: NETHERITE_INGOT
+    name: "&d&lZAMIANA PRZEDMIOTU"
+    lore:
+      - ""
+      - "&7≈ Chcesz wymienic swoj przedmiot na &fnetheritowy/diamentowy&7?"
+      - "&7≈ Trzymaj w rece przedmiot ktory chcesz wymienic"
+      - "&7≈ Szansa na sukces: &a%chance%%"
+      - ""
+      - "&a» Kliknij, aby wymienic!"
+  remove-book:
+    enabled: true
+    slot: 31
+    material: BOOK
+    name: "&6&lZDEJMIJ KSIAGE"
+    lore:
+      - ""
+      - "&7≈ Chcesz zdjac ksiege ze swojego &fprzedmiotu&7?"
+      - "&7≈ Nasze menu umozliwia szybkie przejscie!"
+      - ""
+      - "&a» Kliknij, aby wykonac &f/zdejmijksiege&a!"
+
+# ---------------- Logika ----------------
+repair:
+  cost-levels: 0          # koszt w levelach XP (0 = za darmo)
+
+swap:
+  chance: 100             # szansa sukcesu w % (100 = zawsze)
+  diamond-to-netherite: true
+  netherite-to-diamond: true
+  cost-levels-up: 0       # koszt diament -> netherite
+  cost-levels-down: 0     # koszt netherite -> diament
+  keep-durability-percent: true   # zachowuje procent zuzycia (inaczej: pelna wytrzymalosc)
+  fail-destroys-item: false       # czy przy porazce przedmiot znika
+
+remove-book:
+  # Komenda wykonywana po kliknieciu (bez /). To twoja komenda od ksiag StormItems.
+  command: "zdejmijksiege"
+  run-as: PLAYER          # PLAYER albo CONSOLE (%player% = nick)
+
+sounds:
+  success: "entity.player.levelup"
+  fail: "entity.villager.no"
+  click: "ui.button.click"
+
+# ---------------- Wiadomosci ----------------
+messages:
+  prefix: "&8[&6Kowal&8] &7"
+  no-permission: "&cNie masz uprawnien!"
+  only-player: "&cTa komenda jest tylko dla graczy."
+  no-item: "&cMusisz trzymac przedmiot w rece!"
+  not-repairable: "&cTego przedmiotu nie da sie naprawic."
+  not-damaged: "&cTen przedmiot nie jest uszkodzony."
+  repaired: "&aPrzedmiot zostal naprawiony!"
+  not-enough-levels: "&cPotrzebujesz &e%levels% &cleveli!"
+  cant-swap: "&cTego przedmiotu nie da sie wymienic (tylko diamentowe/netheritowe narzedzia i zbroje)."
+  swap-disabled: "&cTa zamiana jest wylaczona."
+  swapped: "&aWymieniono przedmiot na &f%item%&a!"
+  swap-failed: "&cWymiana sie nie udala!"
+  swap-failed-destroyed: "&cWymiana sie nie udala i przedmiot zostal zniszczony!"
+  reloaded: "&aConfig przeladowany."
+  help:
+    - "&6/kowal &7- otwiera menu"
+    - "&6/kowal naprawa &7- naprawia przedmiot w rece"
+    - "&6/kowal kowadlo &7- otwiera kowadlo"
+    - "&6/kowal zamiana &7- zamiana diament/netherite"
+    - "&6/kowal ksiega &7- zdejmuje ksiege"
+    - "&6/kowal reload &7- przeladowanie configu"

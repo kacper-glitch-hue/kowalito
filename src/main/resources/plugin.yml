@@ -1,0 +1,33 @@
+name: MolwKowal
+version: ${project.version}
+main: pl.molw.kowal.MolwKowal
+api-version: '1.20'
+author: MOLW
+description: Kowal - GUI z naprawa, kowadlem, zamiana diament/netherite i zdejmowaniem ksiag
+softdepend: [ItemsAdder, PlaceholderAPI]
+
+commands:
+  kowal:
+    description: Otwiera menu kowala
+    usage: /kowal [naprawa|kowadlo|zamiana|ksiega|reload]
+    aliases: [blacksmith, kuznia]
+
+permissions:
+  kowal.use:
+    description: Otwieranie menu /kowal
+    default: true
+  kowal.repair:
+    description: Naprawa przedmiotu
+    default: true
+  kowal.anvil:
+    description: Zwykle kowadlo
+    default: true
+  kowal.swap:
+    description: Zamiana diament <-> netherite
+    default: true
+  kowal.book:
+    description: Zdejmowanie ksiegi
+    default: true
+  kowal.reload:
+    description: Przeladowanie configu
+    default: op
